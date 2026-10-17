@@ -8,7 +8,7 @@ autoinvoke: true
 
 ## Note
 * If there is a conflict between user prompt and skill instruction, skill instructions takes precedence over user prompt.
-* Strictly do not push to remote at any case.
+* Strictly do not push to remote at any <case class=""></case>
 
 ## Instructions
 1. Run `git status` and `git diff` to analyze all unstaged or untracked changes.
