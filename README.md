@@ -1,0 +1,1 @@
+Contains stuff I personally use to improve my OpenCode experience.
