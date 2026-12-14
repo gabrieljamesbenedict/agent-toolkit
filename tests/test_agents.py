@@ -399,6 +399,7 @@ class TestDispatchTemplates(unittest.TestCase):
         self.assertIn("```{{lang}}", block)
         self.assertIn("anchor_not_found", block)
         self.assertIn("ambiguous_anchor", block)
+        self.assertIn("file_already_exists", block)
         self.assertIn("touched_files", block)
         self.assertIn('status: "error"', block)
         self.assertIn('next_action: "continue"', block)
@@ -532,6 +533,8 @@ class TestCrossAgentContracts(unittest.TestCase):
         self.assertIn("newString", editor)
         self.assertIn("anchor_not_found", editor)
         self.assertIn("ambiguous_anchor", editor)
+        self.assertIn("file_already_exists", editor)
+        self.assertIn("write", editor.lower())
         self.assertIn("touched_files", editor)
 
         git_mgr = self.bodies["git-manager"]
