@@ -1,6 +1,7 @@
 ---
 description: Targeted Editor subagent for applying single or batched deterministic oldString-to-newString replacements and creating new files with minimal read, edit, and write access.
 mode: subagent
+hidden: true
 permission:
   "*": deny
   bash: deny

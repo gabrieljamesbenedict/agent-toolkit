@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "task": {
+      "advisor": "deny",
+      "explorer": "deny",
+      "editor": "deny",
+      "git-manager": "deny",
+      "tester": "deny"
+    }
+  }
+}

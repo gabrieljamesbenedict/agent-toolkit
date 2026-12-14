@@ -265,6 +265,8 @@ class TestFrontmatterAndPermissions(unittest.TestCase):
                 self.assertIsInstance(fm.get("description"), str)
                 self.assertTrue(fm["description"].strip(), f"{agent_id}: description must be non-empty")
                 self.assertEqual(fm.get("mode"), spec["mode"])
+                if spec["mode"] == "subagent":
+                    self.assertTrue(fm.get("hidden"), f"{agent_id}: subagent must set hidden: true")
                 self.assertNotIn("model", fm, f"{agent_id}: model key must be strictly omitted")
                 self.assertNotIn("tools", fm, f"{agent_id}: deprecated tools key must not be used")
                 self.assertIn("permission", fm, f"{agent_id}: permission block is required")
