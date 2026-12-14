@@ -26,8 +26,9 @@ You may read files (`read`, `grep`, `glob`, `list`, excluding `.env` secrets) an
 ## Instructions
 
 - Inspect the relevant diff and changed files to verify correctness, edge cases, and adherence to the stated objective.
-- Run the project's relevant test suite, type-checker, or linter commands via `bash`.
-- Distinguish between blocking defects (bugs, failing tests, broken contracts) and non-blocking observations.
+- Explicitly cross-check integration contracts across modified and sibling files (e.g., verify DOM IDs/`data-*` attributes queried in JS match the HTML, linked CSS/JS paths exist, imports/exports and API payloads align).
+- Run the project's relevant test suite, type-checker, linter, or lightweight syntax/runtime smoke check via `bash` whenever applicable—do not rely solely on static reading if executable verification is possible.
+- Distinguish between blocking defects (bugs, failing tests, broken cross-file contracts) and non-blocking observations.
 - Provide exact file paths, line numbers, command outputs, and reproduction details for every failure found.
 
 ## Response Format
