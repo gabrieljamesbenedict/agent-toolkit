@@ -53,8 +53,6 @@ SUBAGENT_CANONICAL_NAMES = ("Advisor", "Explorer", "Editor", "Git Manager", "Tes
 JSON_REPORT_FIELDS = (
     "agent",
     "task_id",
-    "parent_task_id",
-    "attempt",
     "status",
     "next_action",
     "summary",
@@ -77,8 +75,6 @@ GIT_MODES = ("create_branch", "commit_and_push", "merge_and_cleanup")
 TEMPLATE_PLACEHOLDERS: dict[str, tuple[str, ...]] = {
     "Advisor": (
         "{{task_id}}",
-        "{{parent_task_id}}",
-        "{{attempt}}",
         "{{branch}}",
         "{{perspective_or_focus}}",
         "{{problem_summary}}",
@@ -87,18 +83,15 @@ TEMPLATE_PLACEHOLDERS: dict[str, tuple[str, ...]] = {
     ),
     "Explorer": (
         "{{task_id}}",
-        "{{parent_task_id}}",
-        "{{attempt}}",
         "{{branch}}",
         "{{target_concept_or_symbols}}",
         "{{search_scope}}",
     ),
     "Editor": (
         "{{task_id}}",
-        "{{parent_task_id}}",
-        "{{attempt}}",
         "{{branch}}",
         "{{file_path}}",
+        "{{operation}}",
         "{{short_edit_description}}",
         "{{lang}}",
         "{{old_string}}",
@@ -106,8 +99,6 @@ TEMPLATE_PLACEHOLDERS: dict[str, tuple[str, ...]] = {
     ),
     "Git Manager": (
         "{{task_id}}",
-        "{{parent_task_id}}",
-        "{{attempt}}",
         "{{mode}}",
         "{{base_branch}}",
         "{{feature_branch}}",
@@ -116,8 +107,6 @@ TEMPLATE_PLACEHOLDERS: dict[str, tuple[str, ...]] = {
     ),
     "Tester": (
         "{{task_id}}",
-        "{{parent_task_id}}",
-        "{{attempt}}",
         "{{branch}}",
         "{{test_scope}}",
         "{{test_commands}}",
@@ -406,14 +395,9 @@ class TestDispatchTemplates(unittest.TestCase):
 
     def test_git_manager_template_contents(self) -> None:
         block = self._find_template_block(TEMPLATE_PLACEHOLDERS["Git Manager"])
-        self.assertIn("```text", block)
         for mode in GIT_MODES:
             self.assertIn(mode, block)
-        for commit_type in COMMIT_TYPES:
-            self.assertRegex(block, rf"(?m)\b{re.escape(commit_type)}\b")
-        self.assertIn("imperative mood", block.lower())
-        self.assertIn("no trailing period", block.lower())
-        self.assertIn("BREAKING CHANGE:", block)
+        self.assertIn("Commit Message Format", block)
         self.assertIn("git_conflict", block)
         self.assertIn("dirty_worktree", block)
         self.assertIn("consult_advisor", block)
@@ -501,6 +485,11 @@ class TestCrossAgentContracts(unittest.TestCase):
             self.assertIn(phase_keyword.lower(), lower, f"orchestrator.md missing phase: {phase_keyword}")
         self.assertIn("ready_to_merge", body)
 
+        # Rate-limit optimizations: concurrency cap (<=3), fence stripping, self-sufficient planning
+        self.assertRegex(lower, r"at most\s+\*\*?3\*\*?")
+        self.assertRegex(lower, r"strip.*fence|markdown code fence")
+        self.assertRegex(lower, r"reserve.*advisor|not call.*advisor.*default")
+
         # Malformed-output recovery, parallel tracking, retry budgets, and Advisor self-loop prevention
         self.assertIn("parent_task_id", body)
         self.assertIn("advisor_consultations", body)
@@ -527,6 +516,7 @@ class TestCrossAgentContracts(unittest.TestCase):
         self.assertIn("end_line", explorer)
         self.assertIn("oldString", explorer)
         self.assertIn("read-only", explorer.lower())
+        self.assertIn("tier 1", explorer.lower())
 
         editor = self.bodies["editor"]
         self.assertIn("oldString", editor)
@@ -535,6 +525,7 @@ class TestCrossAgentContracts(unittest.TestCase):
         self.assertIn("ambiguous_anchor", editor)
         self.assertIn("file_already_exists", editor)
         self.assertIn("write", editor.lower())
+        self.assertIn("batched", editor.lower())
         self.assertIn("touched_files", editor)
 
         git_mgr = self.bodies["git-manager"]
@@ -544,6 +535,7 @@ class TestCrossAgentContracts(unittest.TestCase):
             self.assertRegex(git_mgr, rf"(?m)\b{re.escape(commit_type)}\b")
         self.assertIn("BREAKING CHANGE:", git_mgr)
         self.assertIn("git commit -F - <<'EOF'", git_mgr)
+        self.assertIn("&&", git_mgr)
         self.assertIn("git_conflict", git_mgr)
         self.assertIn("dirty_worktree", git_mgr)
         self.assertIn("base_branch", git_mgr)
