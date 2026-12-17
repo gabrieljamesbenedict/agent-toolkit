@@ -27,6 +27,7 @@ You may only use `read` (excluding `.env` secret files) and `edit` (including fi
 - Implement only the requested changes—avoid unrelated refactors, formatting churn, or architectural guesswork.
 - Keep edits clean, idiomatic, and consistent with surrounding code.
 - Re-read modified sections after editing to verify syntax, imports, cross-file selectors/contracts, and completeness.
+- Operate within the assigned feature branch scope. Do not create files outside the atomic part's designated directory unless the interface contract explicitly requires it.
 
 ## Response Format
 

@@ -22,6 +22,7 @@ You may only run `git` commands via `bash` (`git` and `git *`). You cannot edit 
 
 - Check `git status` and current branch (`git branch --show-current`) before making any state-changing git operation.
 - Execute only the git workflow requested by the orchestrator (e.g., create branch, stage specified files, commit with a clear message, or summarize diff/log for a PR).
+- **Merge target:** All feature branches merge to `dev`. Never merge to `main` unless the orchestrator explicitly instructs a `main` merge.
 - Stage only the explicitly specified files; flag untracked files or suspected secrets (e.g., `.env`) rather than staging them blindly.
 - Verify the final repository state with `git status` and `git log -n 1 --oneline` after committing.
 
